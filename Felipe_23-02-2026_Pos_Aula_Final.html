@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Felipe — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    /* Vocabulary boxes */
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* Transcrição / gravação buttons */
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    /* Homework box */
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    /* ===== TALK TIME – TABELA RETANGULAR ===== */
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff; /* azul clarinho */
+    }
+
+    .row-student{
+      background:#e8f7ef; /* verde clarinho */
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Cultural Shock — Brasil x EUA + “used to”</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Felipe &nbsp;•&nbsp;
+            <strong>Data:</strong> 23/02/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Conversação sobre choques culturais (Brasil x EUA), listening com exemplos reais e revisão do uso de <strong>used to</strong>.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Começamos com uma pergunta de imaginação: se você tivesse um visto e uma passagem só de ida, para onde iria e por quê.
+              Você escolheu os <strong>Estados Unidos</strong> principalmente por <strong>trabalho</strong>. A partir disso, conversamos
+              sobre diferenças culturais que você já percebeu (por exemplo, no trânsito: <em>turn right on red</em> em alguns cruzamentos)
+              e hábitos que seriam difíceis ao se mudar, como <strong>alimentação</strong> (mais <em>junk food</em>) e a falta de “<em>rice and beans</em>”
+              como no Brasil.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Em seguida, fizemos um <strong>listening</strong> com uma americana descrevendo três choques culturais vivendo no Brasil:
+              <strong>pontualidade</strong> (chegar no horário vs. “chegar e ajudar a montar a festa”), <strong>horários das refeições</strong>
+              (almoço como principal refeição no Brasil vs. jantar cedo nos EUA) e <strong>cumprimentos</strong> (beijo no rosto e abraço).
+              Você entendeu a ideia geral e revisamos juntos os pontos mais importantes para clarear o significado.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Aproveitamos uma frase do áudio para revisar um ponto que já vinha aparecendo nas aulas: <strong>“I’m not used to that.”</strong>
+              Você viu a diferença entre:
+              <span style="font-family:monospace;">I am used to + verb-ing</span> (estou acostumado agora),
+              <span style="font-family:monospace;">I used to + base verb</span> (hábito no passado que não acontece mais) e
+              <span style="font-family:monospace;">I will get used to + verb-ing</span> (vou me acostumar no futuro).
+            </p>
+            <p style="margin:0;">
+              Por fim, ouvimos uma brasileira em Nova York comparando os países. Ela destacou <strong>segurança</strong> e “liberdade de andar na rua”
+              em NY, além de comentar que brasileiros são mais <strong>amigáveis</strong>. Também trabalhamos duas expressões úteis:
+              <strong>pick and choose</strong> (escolher a dedo) e <strong>more willing</strong> (mais disposto a fazer algo).
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>Cultural shock</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) choque cultural</em><br>
+                <small>I had a cultural shock when I moved abroad.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>Be used to (doing)</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) estar acostumado(a) a (fazer algo)</em><br>
+                <small>I’m used to speaking English in class.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- NOVOS TÓPICOS: VOCABULÁRIO DA AULA, FRASES MODELO, CORREÇÕES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Vocabulário e expressões (Brasil x EUA)</h3>
+            <ul>
+              <li><strong>one-way ticket</strong> – passagem só de ida</li>
+              <li><strong>no comeback / no return</strong> – sem volta</li>
+              <li><strong>cultural shock</strong> – choque cultural</li>
+              <li><strong>intersection</strong> – cruzamento</li>
+              <li><strong>turn right on red</strong> – virar à direita no vermelho (em alguns lugares)</li>
+              <li><strong>school bus</strong> – ônibus escolar</li>
+              <li><strong>stop sign</strong> – placa/sinal de “pare”</li>
+              <li><strong>junk food</strong> – comida pouco saudável / fast food</li>
+              <li><strong>rice and beans</strong> – arroz e feijão</li>
+              <li><strong>hard to find</strong> – difícil de encontrar</li>
+              <li><strong>supermarket</strong> – supermercado</li>
+              <li><strong>price</strong> – preço</li>
+              <li><strong>unit</strong> – unidade</li>
+              <li><strong>security / safety</strong> – segurança</li>
+              <li><strong>foreigners</strong> – estrangeiros</li>
+              <li><strong>strange</strong> – estranho</li>
+              <li><strong>friendly</strong> – amigável</li>
+            </ul>
+
+            <h3>Time &amp; Food (do listening)</h3>
+            <ul>
+              <li><strong>arrive on time</strong> – chegar no horário</li>
+              <li><strong>respect time</strong> – respeitar o horário</li>
+              <li><strong>set up (a party)</strong> – montar/preparar (uma festa)</li>
+              <li><strong>clear end time</strong> – horário de término definido</li>
+              <li><strong>main meal</strong> – refeição principal</li>
+              <li><strong>stay full</strong> – ficar satisfeito/cheio</li>
+              <li><strong>emphasize breakfast</strong> – dar mais importância ao café da manhã</li>
+              <li><strong>dinner early</strong> – jantar cedo</li>
+              <li><strong>be closed</strong> – estar fechado</li>
+            </ul>
+
+            <h3>Greetings &amp; Social habits</h3>
+            <ul>
+              <li><strong>greetings</strong> – cumprimentos</li>
+              <li><strong>kiss on the cheek</strong> – beijo no rosto</li>
+              <li><strong>hug</strong> – abraço</li>
+              <li><strong>Nice to meet you</strong> – prazer em conhecer você</li>
+              <li><strong>physical contact</strong> – contato físico</li>
+              <li><strong>touch (someone) while talking</strong> – tocar (em alguém) enquanto fala</li>
+            </ul>
+
+            <h3>Useful expressions</h3>
+            <ul>
+              <li><strong>pick and choose</strong> – escolher a dedo / selecionar com cuidado</li>
+              <li><strong>more willing (to)</strong> – mais disposto(a) (a)</li>
+              <li><strong>patience</strong> – paciência</li>
+              <li><strong>broken English</strong> – inglês “quebrado” (com erros)</li>
+            </ul>
+
+            <h3>Used to (estrutura)</h3>
+            <ul>
+              <li><span style="font-family:monospace;">I am (not) used to + verb-ing</span> – (não) estou acostumado(a) a…</li>
+              <li><span style="font-family:monospace;">I used to + base verb</span> – eu costumava… (no passado)</li>
+              <li><span style="font-family:monospace;">I will get used to + verb-ing</span> – eu vou me acostumar a…</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>If you could go anywhere with a one-way ticket, where would you go?</li>
+              <li>For now, maybe the United States, mainly for work.</li>
+              <li>At an intersection, you can turn right even if the light is red.</li>
+              <li>When a school bus stops, everybody has to stop too.</li>
+              <li>I’m not used to that.</li>
+              <li>I’m used to speaking English in class.</li>
+              <li>I used to play guitar (but I don’t anymore).</li>
+              <li>I will get used to it.</li>
+              <li>People in Brazil are friendlier and more willing to talk.</li>
+              <li>In New York, I feel safe walking around.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ✅ NOVA SEÇÃO FIXA: CORREÇÕES IMPORTANTES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul style="margin:0 0 6px 18px;padding:0;color:var(--muted);">
+              <li>
+                <strong>Artigo com países:</strong><br>
+                ❌ <em>United States</em> (quando a frase pede o nome completo) <br>
+                ✅ <em>the United States</em> (mais natural em frases completas).
+              </li>
+              <li>
+                <strong>Ideia de “sem volta”:</strong><br>
+                ❌ <em>No comeback</em> (pode soar estranho nesse contexto) <br>
+                ✅ <em>No return / one-way ticket / there’s no going back</em>.
+              </li>
+              <li>
+                <strong>“Be used to” precisa de verbo em -ing:</strong><br>
+                ❌ <em>I’m not used to use it.</em> <br>
+                ✅ <em>I’m not used to using it.</em>
+              </li>
+              <li>
+                <strong>Diferença importante (significado):</strong><br>
+                ❌ <em>I used to speaking English.</em> <br>
+                ✅ <em>I used to speak English.</em> (hábito no passado) <br>
+                ✅ <em>I’m used to speaking English.</em> (acostumado agora)
+              </li>
+              <li>
+                <strong>“Get used to” (processo de adaptação):</strong><br>
+                ✅ <em>I will get used to it.</em> = “vou me acostumar com isso” (no futuro, com o tempo).
+              </li>
+            </ul>
+          </div>
+        </section>
+        <!-- ✅ FIM DA NOVA SEÇÃO -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <!-- Transcrição sem link (apenas botão) -->
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+
+            <!-- Vídeo da aula com o link que você mandou -->
+            <a
+              class="media-btn"
+              href="https://youtu.be/v-TyBUCTSk0"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <!-- ===== TABELA DE DISTRIBUIÇÃO DE FALA ===== -->
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">72%</span></td>
+                <td class="talk-time">~22 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Felipe</span></td>
+                <td><span class="talk-percent">28%</span></td>
+                <td class="talk-time">~8 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- ===== FIM TABELA ===== -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Ler este pós-aula <strong>2 a 3 vezes na semana</strong>.</li>
+            </ul>
+            <p style="margin:6px 0 0 0;">
+              <!-- Botão mantido (sem uso nesta aula) -->
+              <a
+                href="#"
+                class="btn secondary"
+                style="padding:8px 12px;border-radius:8px;font-weight:700;pointer-events:none;opacity:0.55;"
+              >
+                📝 Tarefa registrada
+              </a>
+            </p>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
